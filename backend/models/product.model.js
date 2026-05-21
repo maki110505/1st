@@ -24,17 +24,17 @@ const Product = {
   },
 
   async create(data) {
-    const { name, price, image_url, description, category_id } = data;
+    const { name, price, image_url, description, category_id, stock } = data;
     const query = `
-      INSERT INTO products (name, price, image_url, description, category_id) 
-      VALUES (?, ?, ?, ?, ?)
+      INSERT INTO products (name, price, image_url, description, category_id, stock) 
+      VALUES (?, ?, ?, ?, ?, ?)
     `;
-    const [result] = await db.query(query, [name, price, image_url, description, category_id]);
+    const [result] = await db.query(query, [name, price, image_url, description, category_id, stock !== undefined ? stock : 10]);
     return result.insertId;
   },
 
   async update(id, data) {
-    const { name, price, image_url, description, category_id } = data;
+    const { name, price, image_url, description, category_id, stock } = data;
     
     // Build SQL update statement dynamically based on what was passed
     const fields = [];
@@ -45,6 +45,7 @@ const Product = {
     if (image_url !== undefined) { fields.push('image_url = ?'); values.push(image_url); }
     if (description !== undefined) { fields.push('description = ?'); values.push(description); }
     if (category_id !== undefined) { fields.push('category_id = ?'); values.push(category_id); }
+    if (stock !== undefined) { fields.push('stock = ?'); values.push(stock); }
 
     if (fields.length === 0) return false;
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.model.dart';
+import '../models/user.model.dart';
 import '../models/category.model.dart';
 import '../services/api_service.dart';
 import '../utils/constants.dart';
@@ -13,6 +14,8 @@ class ProductListPage extends StatefulWidget {
   final Function(ProductModel) onDelete;
   final VoidCallback onRefreshNeeded;
   final bool isAdmin;
+  final UserModel? currentUser;
+  final VoidCallback? onCartUpdated;
 
   const ProductListPage({
     super.key,
@@ -22,6 +25,8 @@ class ProductListPage extends StatefulWidget {
     required this.onDelete,
     required this.onRefreshNeeded,
     this.isAdmin = true,
+    this.currentUser,
+    this.onCartUpdated,
   });
 
   @override
@@ -199,9 +204,16 @@ class _ProductListPageState extends State<ProductListPage> {
         minChildSize: 0.5,
         expand: false,
         builder: (context, scrollController) =>
-            ProductDetailModal(product: product),
+            ProductDetailModal(
+              product: product,
+              currentUser: widget.currentUser,
+            ),
       ),
-    );
+    ).then((_) {
+      if (widget.onCartUpdated != null) {
+        widget.onCartUpdated!();
+      }
+    });
   }
 
   @override
@@ -430,17 +442,38 @@ class _ProductListPageState extends State<ProductListPage> {
           onDelete: () => widget.onDelete(product),
           onTap: () => _showProductDetails(product),
           isAdmin: widget.isAdmin,
-          onAddToCart: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('"${product.name}" added to cart! 🛒'),
-                backgroundColor: AppConstants.accentColor,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
-                duration: const Duration(seconds: 2),
-              ),
+          onAddToCart: widget.currentUser == null ? null : () async {
+            final success = await ApiService.addToCart(
+              widget.currentUser!.id,
+              product.id,
+              1,
             );
+            if (success) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('"${product.name}" added to cart.'),
+                  backgroundColor: AppConstants.accentColor,
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+              if (widget.onCartUpdated != null) {
+                widget.onCartUpdated!();
+              }
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: const Text('Failed to add item to cart.'),
+                  backgroundColor: Colors.redAccent,
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            }
           },
         );
       },

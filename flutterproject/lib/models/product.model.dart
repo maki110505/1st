@@ -6,6 +6,7 @@ class ProductModel {
   final String? description;
   final int? categoryId;
   final String? categoryName;
+  final int stock;
 
   ProductModel({
     required this.id,
@@ -15,6 +16,7 @@ class ProductModel {
     this.description,
     this.categoryId,
     this.categoryName,
+    this.stock = 10,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,7 @@ class ProductModel {
       description: json['description'] as String?,
       categoryId: json['category_id'] as int?,
       categoryName: json['category_name'] as String?,
+      stock: json['stock'] as int? ?? 10,
     );
   }
 
@@ -44,6 +47,7 @@ class ProductModel {
       'description': description,
       'category_id': categoryId,
       'category_name': categoryName,
+      'stock': stock,
     };
   }
 }

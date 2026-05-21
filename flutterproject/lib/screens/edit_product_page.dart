@@ -96,7 +96,7 @@ class _EditProductPageState extends State<EditProductPage> {
     );
 
     if (success) {
-      _showSnackBar('Product updated successfully! ✅');
+      _showSnackBar('Product updated successfully.');
       if (mounted) Navigator.pop(context, true);
     } else {
       _showSnackBar('Failed to update product. Please try again.', isError: true);

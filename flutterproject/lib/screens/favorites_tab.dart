@@ -104,7 +104,7 @@ class _FavoritesTabState extends State<FavoritesTab> {
           onAddToCart: () {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('"${product.name}" added to cart! 🛒'),
+                content: Text('"${product.name}" added to cart.'),
                 backgroundColor: AppConstants.accentColor,
                 behavior: SnackBarBehavior.floating,
                 shape: RoundedRectangleBorder(

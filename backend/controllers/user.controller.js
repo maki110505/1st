@@ -53,6 +53,43 @@ const userController = {
     } catch (error) {
       handleError(res, error, 'Signup failed');
     }
+  },
+
+  async updateProfile(req, res) {
+    try {
+      const { userId, name, email, password } = req.body;
+      if (!userId) {
+        return res.status(400).json({ message: 'User ID is required' });
+      }
+
+      // Check if email already registered by another user
+      if (email) {
+        const existing = await User.findByEmail(email);
+        if (existing && existing.id !== parseInt(userId)) {
+          return res.status(409).json({ message: 'Email already in use by another account' });
+        }
+      }
+
+      await User.update(userId, { name, email, password });
+      
+      // Fetch updated user details
+      const updatedUser = await User.findById(userId);
+      if (!updatedUser) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+
+      res.json({
+        message: 'Profile updated successfully',
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email,
+          name: updatedUser.name,
+          role: updatedUser.role
+        }
+      });
+    } catch (error) {
+      handleError(res, error, 'Failed to update profile');
+    }
   }
 };
 

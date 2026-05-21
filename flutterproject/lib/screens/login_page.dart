@@ -128,7 +128,7 @@ class _LoginPageState extends State<LoginPage>
       );
 
       if (user != null) {
-        _showSnackBar('Account created successfully! Please Log In. 🚀');
+        _showSnackBar('Account created successfully! Please Log In.');
         // Clear signup fields
         _signupNameController.clear();
         _signupEmailController.clear();

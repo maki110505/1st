@@ -45,9 +45,7 @@ class _AddProductPageState extends State<AddProductPage> {
       setState(() {
         _categories = list;
         _isLoadingCategories = false;
-        if (list.isNotEmpty) {
-          _selectedCategoryId = list.first.id;
-        }
+        // No auto-select: user must explicitly choose a category
       });
     } catch (e) {
       setState(() => _isLoadingCategories = false);
@@ -218,7 +216,8 @@ class _AddProductPageState extends State<AddProductPage> {
                   : DropdownButtonFormField<int>(
                       value: _selectedCategoryId,
                       style: const TextStyle(color: AppConstants.textPrimary, fontSize: 14, fontWeight: FontWeight.w500),
-                      decoration: _inputDecoration('Product Category', Icons.category_outlined),
+                      decoration: _inputDecoration('Product Category *', Icons.category_outlined),
+                      hint: const Text('Select a category', style: TextStyle(color: AppConstants.textLight)),
                       items: _categories.map((cat) {
                         return DropdownMenuItem<int>(
                           value: cat.id,
@@ -230,6 +229,8 @@ class _AddProductPageState extends State<AddProductPage> {
                           _selectedCategoryId = val;
                         });
                       },
+                      validator: (val) =>
+                          val == null ? 'Please select a product category' : null,
                     ),
               const SizedBox(height: 16),
               // Description textarea

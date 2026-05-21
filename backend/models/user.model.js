@@ -18,6 +18,23 @@ const User = {
     const query = 'INSERT INTO users (email, password, name) VALUES (?, ?, ?)';
     const [result] = await db.query(query, [email, password, name]);
     return result.insertId;
+  },
+
+  async update(id, data) {
+    const { name, email, password } = data;
+    const fields = [];
+    const values = [];
+
+    if (name !== undefined) { fields.push('name = ?'); values.push(name); }
+    if (email !== undefined) { fields.push('email = ?'); values.push(email); }
+    if (password !== undefined && password.trim() !== '') { fields.push('password = ?'); values.push(password); }
+
+    if (fields.length === 0) return false;
+
+    values.push(id);
+    const query = `UPDATE users SET ${fields.join(', ')} WHERE id = ?`;
+    const [result] = await db.query(query, values);
+    return result.affectedRows > 0;
   }
 };
 

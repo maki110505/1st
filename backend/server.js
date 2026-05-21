@@ -7,6 +7,9 @@ const initializeDatabase = require('./config/db_init');
 const userRoutes = require('./routes/user.routes');
 const categoryRoutes = require('./routes/category.routes');
 const productRoutes = require('./routes/product.routes');
+const cartRoutes = require('./routes/cart.routes');
+const orderRoutes = require('./routes/order.routes');
+const adminRoutes = require('./routes/admin.routes');
 
 const app = express();
 const PORT = 3000;
@@ -23,6 +26,9 @@ app.use('/uploads', express.static(uploadsDir));
 app.use('/', userRoutes);
 app.use('/', categoryRoutes);
 app.use('/', productRoutes);
+app.use('/', cartRoutes);
+app.use('/', orderRoutes);
+app.use('/', adminRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {

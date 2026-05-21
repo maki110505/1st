@@ -8,6 +8,9 @@ class AppConstants {
   static const String loginUrl = '$baseUrl/login';
   static const String signupUrl = '$baseUrl/signup';
   static const String uploadsUrl = '$baseUrl/uploads';
+  static const String cartUrl = '$baseUrl/cart';
+  static const String ordersUrl = '$baseUrl/orders';
+  static const String profileUrl = '$baseUrl/users/profile';
 
   // HSL curated harmonized color scheme (Material 3 style)
   static const Color primaryColor = Color(0xFF6366F1); // Elegant Indigo
@@ -70,4 +73,31 @@ class AppConstants {
       offset: const Offset(0, 8),
     ),
   ];
+
+  static InputDecoration inputDecoration({required String hint, required IconData icon}) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: textLight, fontSize: 14),
+      prefixIcon: Icon(icon, color: primaryColor, size: 20),
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: const BorderSide(color: primaryColor, width: 2),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: const BorderSide(color: Colors.redAccent),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+      ),
+    );
+  }
 }

@@ -26,7 +26,7 @@ const productController = {
 
   async create(req, res) {
     try {
-      const { name, price, description, category_id } = req.body;
+      const { name, price, description, category_id, stock } = req.body;
       if (!name || !price || !req.file) {
         return res.status(400).json({ message: 'Name, price, and image are required' });
       }
@@ -37,7 +37,8 @@ const productController = {
         price: parseFloat(price),
         image_url: imageFilename,
         description: description || '',
-        category_id: category_id ? parseInt(category_id) : null
+        category_id: category_id ? parseInt(category_id) : null,
+        stock: stock !== undefined ? parseInt(stock) : 10
       });
 
       res.status(201).json({
@@ -52,7 +53,7 @@ const productController = {
   async update(req, res) {
     try {
       const { id } = req.params;
-      const { name, price, description, category_id } = req.body;
+      const { name, price, description, category_id, stock } = req.body;
 
       if (!name || !price) {
         return res.status(400).json({ message: 'Name and price are required' });
@@ -64,6 +65,10 @@ const productController = {
         description: description || '',
         category_id: category_id ? parseInt(category_id) : null
       };
+
+      if (stock !== undefined) {
+        updateData.stock = parseInt(stock);
+      }
 
       if (req.file) {
         updateData.image_url = req.file.filename;
